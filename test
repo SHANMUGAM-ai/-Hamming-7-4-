@@ -1,0 +1,17 @@
+`timescale 1ns/1ps
+module tb_hamming_7_4;
+    reg [3:0] data_in;
+    wire [6:0] hamming_out;
+
+    hamming_7_4 uut(data_in, hamming_out);
+
+    initial begin
+        $dumpfile("hamming.vcd"); $dumpvars(0, tb_hamming_7_4);
+
+        data_in = 4'b1010; #10;
+        data_in = 4'b1100; #10;
+        data_in = 4'b1111; #10;
+
+        $finish;
+    end
+endmodule
