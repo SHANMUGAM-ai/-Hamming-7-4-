@@ -1,0 +1,10 @@
+module hamming_7_4 (
+    input [3:0] data_in,
+    output [6:0] hamming_out
+);
+    wire p1 = data_in[0] ^ data_in[1] ^ data_in[3];
+    wire p2 = data_in[0] ^ data_in[2] ^ data_in[3];
+    wire p3 = data_in[1] ^ data_in[2] ^ data_in[3];
+
+    assign hamming_out = {p1, p2, data_in[0], p3, data_in[1], data_in[2], data_in[3]};
+endmodule
